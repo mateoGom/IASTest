@@ -111,6 +111,16 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 - **Consequences and trade-offs:** The pin must be reviewed when upgrading EF Core or Microsoft.Data.SqlClient.
 - **Where it appears:** `Brio.Activaciones.Infrastructure.csproj`.
 
+### D-11 Operator-owned SQL schema and scripts
+
+- **Topic:** data | operation
+- **Context:** The database will be created and managed by the operator instead of by the application.
+- **Alternatives considered:** Entity Framework migrations (convenient but couples deployment to application startup); application-created schema (unsafe for an operator-managed SQL Server).
+- **Decision:** Provide explicit SQL Server `schema.sql` and `seed.sql` scripts without database creation, dropping, or migrations.
+- **Why:** The operator controls the database lifecycle and can review the schema and seed operations before execution.
+- **Consequences and trade-offs:** Deployment must run the scripts in order and keep schema changes under database change control.
+- **Where it appears:** `database/schema.sql`, `database/seed.sql`, and `database/README.md`.
+
 ### D-11 Minimal API with contract-compatible external names
 
 - **Topic:** architecture | design
@@ -144,7 +154,7 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 ## Out of scope for this change
 
 - HTTP endpoint mapping and error response contracts.
-- Database migrations, seed data, and API startup initialization.
+- Entity Framework migrations and API startup database initialization.
 - Production authentication and authorization provider integration.
 - SQL Server integration tests and endpoint contract tests.
 - Automated tests and performance measurements.

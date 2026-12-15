@@ -20,7 +20,7 @@ The current implementation includes:
 - Masked prospect list projections with bounded pagination.
 - Domain and application unit tests using in-memory fakes.
 
-Seed data and migrations are not implemented yet.
+Entity Framework migrations are not implemented because the database schema is operator-managed; seed data is provided as SQL scripts.
 
 ## Project structure
 
@@ -61,6 +61,15 @@ Persistence ports live in `Application/Abstractions/Persistence`:
 - `IRegistrationUnitOfWork` commits the campaign gift claim and prospect creation atomically.
 
 The infrastructure project now provides SQL Server persistence, indexed queries, a unique campaign/document constraint, transaction handling, and optimistic concurrency protection. The API calls `AddDatabaseInfrastructure` during composition; database initialization or migrations are still pending.
+
+## Database scripts
+
+The SQL Server scripts are in `database/`:
+
+1. Run `database/schema.sql` against the database created by the operator.
+2. Run `database/seed.sql` to load the exercise campaigns, assignments, examples, and synthetic `UNI-27` records.
+
+The scripts do not create or drop a database and do not use Entity Framework migrations.
 
 Configure the SQL Server connection through `ConnectionStrings:Brio`. Example development configuration:
 
