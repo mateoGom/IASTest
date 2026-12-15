@@ -131,15 +131,27 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 - **Consequences and trade-offs:** The resolver must be replaced by a real authentication handler before production use.
 - **Where it appears:** `Api/Authentication/TestPromoterTokenResolver.cs`.
 
+### D-13 Unit tests use in-memory fakes
+
+- **Topic:** tests | architecture
+- **Context:** Domain and Application behavior must be verified without requiring SQL Server or network access.
+- **Alternatives considered:** Use a real SQL Server for every unit test (slower and environment-dependent); test only through HTTP (does not isolate business rules).
+- **Decision:** Use xUnit v3 and in-memory fakes for application persistence ports, while testing domain objects directly.
+- **Why:** The tests are deterministic, fast, and validate the rules at the layer where they live.
+- **Consequences and trade-offs:** Database mappings and transactions still require integration tests in a later change.
+- **Where it appears:** `tests/Brio.Activaciones.UnitTests/`.
+
 ## Out of scope for this change
 
 - HTTP endpoint mapping and error response contracts.
 - Database migrations, seed data, and API startup initialization.
 - Production authentication and authorization provider integration.
+- SQL Server integration tests and endpoint contract tests.
 - Automated tests and performance measurements.
 
 ## If there were more time
 
 - Add application unit tests with in-memory fakes.
+- Add SQL Server integration tests with transaction and concurrency coverage.
 - Implement a real database transaction and unique index.
 - Add API contract tests and a performance test for the registration endpoint.

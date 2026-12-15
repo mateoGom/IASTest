@@ -1,6 +1,6 @@
 using Brio.Activaciones.Application.Abstractions;
-using Brio.Activaciones.Application.Common;
 using Brio.Activaciones.Application.Abstractions.Persistence;
+using Brio.Activaciones.Application.Common;
 using Brio.Activaciones.Domain.Common;
 
 namespace Brio.Activaciones.Application.Prospects.ListProspects;
@@ -93,7 +93,7 @@ public sealed class ListProspectsHandler
         var maskedLength = document.Number.Length - visibleDigits;
         var suffix = document.Number[^visibleDigits..];
 
-        return $"{document.Type} {new string('•', maskedLength)}{suffix}";
+        return $"{document.Type.ToString().ToUpperInvariant()} {new string('\u2022', maskedLength)}{suffix}";
     }
 
     private static string MaskPhoneNumber(string phoneNumber)
@@ -103,7 +103,7 @@ public sealed class ListProspectsHandler
         var maskedLength = normalizedPhone.Length - visibleDigits;
         var suffix = normalizedPhone[^visibleDigits..];
 
-        return $"{new string('•', maskedLength)}{suffix}";
+        return $"{new string('\u2022', maskedLength)}{suffix}";
     }
 
     private static string MaskEmail(string email)
@@ -113,10 +113,10 @@ public sealed class ListProspectsHandler
 
         if (separatorIndex <= 0 || separatorIndex == normalizedEmail.Length - 1)
         {
-            return "•••";
+            return new string('\u2022', 3);
         }
 
-        return $"{normalizedEmail[0]}•••{normalizedEmail[separatorIndex..]}";
+        return $"{normalizedEmail[0]}{new string('\u2022', 3)}{normalizedEmail[separatorIndex..]}";
     }
 
     private static void ValidateQuery(ListProspectsQuery query)

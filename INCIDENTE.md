@@ -31,6 +31,7 @@ The root cause was a server/database design failure: an unbounded or inefficient
 - The registration unit of work uses a conditional campaign update and transaction to prevent quota overselling.
 - The API returns a distinct duplicate result and maps concurrency conflicts to `409` instead of allowing an ambiguous success response.
 - The API does not log request bodies and listing responses use the masked application projection.
+- Unit tests cover duplicate prevention, gift allocation, authorization, pagination limits, and masking.
 
 ## Actions still required
 
@@ -42,3 +43,4 @@ The root cause was a server/database design failure: an unbounded or inefficient
 - Add and verify an index that supports campaign filtering and recent-first ordering without a large sort.
 - Add the database unique constraint and transaction behavior to automated integration tests.
 - Replace the exercise token resolver with production authentication and add endpoint-level load tests.
+- Add SQL Server integration tests for the unique constraint and concurrent quota updates.

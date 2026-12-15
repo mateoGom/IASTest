@@ -18,8 +18,9 @@ The current implementation includes:
 - Gift allocation through the campaign aggregate.
 - Policy consent evidence with version, timestamp, and promoter identifier.
 - Masked prospect list projections with bounded pagination.
+- Domain and application unit tests using in-memory fakes.
 
-Seed data, migrations, and automated tests are not implemented yet.
+Seed data and migrations are not implemented yet.
 
 ## Project structure
 
@@ -38,7 +39,10 @@ tests/
 ```powershell
 dotnet restore Brio.Activaciones.sln
 dotnet build Brio.Activaciones.sln
+dotnet test Brio.Activaciones.sln
 ```
+
+The test suite runs eight unit tests covering domain invariants, document validation, registration, duplicate submissions, promoter authorization, pagination limits, and personal-data masking. The tests do not require SQL Server.
 
 ## Registration use case
 
