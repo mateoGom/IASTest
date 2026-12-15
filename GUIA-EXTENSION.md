@@ -1,0 +1,42 @@
+# Extension Guide: Revoke an Authorized Channel
+
+This feature is intentionally not implemented. The following steps describe how to add it without bypassing the existing layers.
+
+## Expected behavior
+
+Add an authenticated endpoint that revokes one channel for a prospect in a campaign. The operation must be idempotent: revoking an already revoked channel succeeds without changing unrelated channels.
+
+## Files to add or change
+
+1. Add an application command and handler under `Application/Prospects/RevokeCommunicationChannel/`.
+2. Add an application port method to load and update the prospect authorization state.
+3. Add the domain method on `Prospect` to return a new authorization set without the requested channel.
+4. Implement the persistence operation in `Infrastructure/Persistence` inside a transaction.
+5. Add the endpoint under `Api/Endpoints` and map application errors to the existing error contract.
+6. Add the screen action only after the API contract is stable.
+
+## Rules
+
+- Require a valid bearer token.
+- Require the promoter to be assigned to the campaign.
+- Accept only `Email`, `Sms`, or `WhatsApp`.
+- Do not revoke or change the policy consent evidence.
+- Do not return full personal data.
+- Treat a missing channel as an idempotent success.
+
+## Tests
+
+- Revoke an existing channel.
+- Revoke an already absent channel.
+- Preserve other authorized channels.
+- Reject an invalid channel.
+- Reject an unassigned promoter.
+- Reject a nonexistent campaign or prospect.
+- Verify that the audit/policy evidence remains unchanged.
+
+## Common mistakes
+
+- Mutating the policy consent when only a communication channel changes.
+- Authorizing by prospect identifier without checking the campaign assignment.
+- Replacing the whole channel set with one channel instead of removing only the requested value.
+- Returning the prospect's complete personal data from the endpoint.

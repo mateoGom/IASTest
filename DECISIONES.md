@@ -1,0 +1,65 @@
+# Decision Log — DS-FS-20261215-6101
+
+Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
+
+## Assumptions
+
+| # | Assumption | Reason | What changes if false |
+|---|---|---|---|
+| A-01 | Campaign validity is evaluated using `DateTimeOffset`, preserving the Colombia offset supplied by the caller or infrastructure clock. | The brief defines validity in Colombia time. | Infrastructure must convert the instant to the official campaign timezone before evaluating it. |
+| A-02 | Duplicate registration returns the existing prospect and never delivers another gift. | The brief explicitly requires the repeated submission response to prevent another gift. | The API contract and result model would need a different duplicate policy. |
+
+## Decisions
+
+### D-01 Application use case owns the registration orchestration
+
+- **Topic:** architecture
+- **Context:** Registration combines authorization, campaign rules, duplicate detection, consent evidence, and gift allocation.
+- **Alternatives considered:** Put the flow in the API endpoint (simple but difficult to test and reuse); put it in the database adapter (couples business rules to persistence).
+- **Decision:** Use `RegisterProspectHandler` in the Application layer.
+- **Why:** It keeps HTTP and database concerns outside the use case while making the flow independently testable.
+- **Consequences and trade-offs:** Requires application ports and dependency injection, but avoids duplicating rules across adapters.
+- **Where it appears:** `src/Brio.Activaciones.Application/Prospects/RegisterProspect/`.
+
+### D-02 Atomic registration port
+
+- **Topic:** data | security | performance
+- **Context:** A gift must not be claimed without a prospect, and a prospect must not be created without a consistent gift decision.
+- **Alternatives considered:** Separate campaign update and prospect insert (can leave partial state); let the API coordinate both repositories (leaks transaction concerns upward).
+- **Decision:** `IProspectRegistrationStore.SaveAsync` receives the campaign and prospect together.
+- **Why:** The infrastructure implementation can commit both changes in one transaction and enforce concurrency at the database boundary.
+- **Consequences and trade-offs:** The port is intentionally tailored to this use case and must be implemented with a unique constraint and concurrency-safe update.
+- **Where it appears:** `src/Brio.Activaciones.Application/Abstractions/IProspectRegistrationStore.cs`.
+
+### D-03 Policy evidence is part of the prospect model
+
+- **Topic:** security | design
+- **Context:** The brief requires proof of the accepted policy, including version, time, and promoter.
+- **Alternatives considered:** Store only a boolean (insufficient evidence); store consent in an unrelated audit system (more moving parts for the vertical slice).
+- **Decision:** Store `PolicyConsent` with the prospect.
+- **Why:** The evidence remains attached to the registration and can be persisted atomically.
+- **Consequences and trade-offs:** Personal data requires careful logging and response projection in later layers.
+- **Where it appears:** `Domain/Prospects/PolicyConsent.cs` and `Prospect.cs`.
+
+### D-04 Duplicate detection uses campaign and document identity
+
+- **Topic:** data
+- **Context:** A holder can have one prospect per campaign and can participate in multiple campaigns.
+- **Alternatives considered:** Global document uniqueness (incorrectly prevents participation in multiple campaigns); application-only duplicate checks (unsafe under concurrency).
+- **Decision:** Search by campaign and normalized document identifier, then enforce the same key in the database.
+- **Why:** It matches the domain rule and protects the system when multiple tablets submit concurrently.
+- **Consequences and trade-offs:** Infrastructure must translate a unique-key conflict into the same duplicate outcome.
+- **Where it appears:** `FindByDocumentAsync` and the README persistence note.
+
+## Out of scope for this change
+
+- HTTP endpoint mapping and error response contracts.
+- Database implementation, migrations, seed data, and concurrency tokens.
+- Authentication token parsing and campaign assignment storage.
+- Automated tests and performance measurements.
+
+## If there were more time
+
+- Add application unit tests with in-memory fakes.
+- Implement a real database transaction and unique index.
+- Add API contract tests and a performance test for the registration endpoint.

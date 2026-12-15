@@ -1,0 +1,11 @@
+# Technical Risks
+
+| Risk | Probability | Impact | Mitigation | Verification |
+|---|---|---|---|---|
+| Concurrent requests claim the same last gift. | High | High | Use an atomic database update or row lock when persisting the campaign claim. | Concurrent test with more requests than the remaining quota; assert delivered gifts never exceed the quota. |
+| A timeout causes a committed registration to be retried. | High | High | Add an idempotency key and a unique campaign/document constraint. | Force a response timeout after commit and retry the same request. |
+| Personal data is logged or returned in full. | Medium | High | Redact request logging and project only masked fields in list responses. | Automated log inspection and API response assertions. |
+| A stale policy version is accepted. | Medium | High | Compare the command version with the campaign current version in the application flow. | Test with an outdated policy version and expect validation failure. |
+| Campaign assignment is bypassed. | Medium | High | Check promoter assignment before registration and keep authentication outside the domain model. | Test an authenticated promoter assigned to another campaign. |
+| Large campaign lists overload the database. | High | High | Use covering indexes, bounded queries, refresh throttling, and measured caching. | Load test with 240,000 prospects and verify the required p95. |
+| A future or mismatched timezone causes incorrect validity or age decisions. | Medium | Medium | Use a single clock abstraction and explicit `DateTimeOffset` values. | Boundary tests around campaign start/end and birthdays. |
