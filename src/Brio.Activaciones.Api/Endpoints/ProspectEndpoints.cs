@@ -12,18 +12,18 @@ public static class ProspectEndpoints
     public static IEndpointRouteBuilder MapProspectEndpoints(this IEndpointRouteBuilder endpoints)
     {
         endpoints.MapPost(
-            "/api/v1/campanas/{codigoCampana}/prospectos",
+            "/api/v1/campaigns/{campaignCode}/prospects",
             RegisterProspectAsync);
 
         endpoints.MapGet(
-            "/api/v1/campanas/{codigoCampana}/prospectos",
+            "/api/v1/campaigns/{campaignCode}/prospects",
             ListProspectsAsync);
 
         return endpoints;
     }
 
     private static async Task<IResult> RegisterProspectAsync(
-        string codigoCampana,
+        string campaignCode,
         RegisterProspectRequest? request,
         HttpContext httpContext,
         RegisterProspectHandler handler,
@@ -42,7 +42,7 @@ public static class ProspectEndpoints
         try
         {
             var command = new RegisterProspectCommand(
-                codigoCampana,
+                campaignCode,
                 promoterId,
                 ParseDocumentType(request.DocumentType),
                 request.DocumentNumber ?? string.Empty,
@@ -90,12 +90,12 @@ public static class ProspectEndpoints
     }
 
     private static async Task<IResult> ListProspectsAsync(
-        string codigoCampana,
+        string campaignCode,
         HttpContext httpContext,
         ListProspectsHandler handler,
         CancellationToken cancellationToken,
-        int pagina = 1,
-        int tamano = 20)
+        int page = 1,
+        int pageSize = 20)
     {
         if (!TryGetPromoter(httpContext, out var promoterId, out var unauthorizedResult))
         {
@@ -105,7 +105,7 @@ public static class ProspectEndpoints
         try
         {
             var result = await handler.HandleAsync(
-                new ListProspectsQuery(codigoCampana, promoterId, pagina, tamano),
+                new ListProspectsQuery(campaignCode, promoterId, page, pageSize),
                 cancellationToken);
 
             return Results.Ok(new ListingResponse(

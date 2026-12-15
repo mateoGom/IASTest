@@ -76,9 +76,9 @@ Configure the SQL Server connection through `ConnectionStrings:Brio`. Example de
 
 The two endpoints from the brief are available under `/api/v1`:
 
-- `POST /api/v1/campanas/{codigoCampana}/prospectos`
-- `GET /api/v1/campanas/{codigoCampana}/prospectos?pagina=1&tamano=20`
+- `POST /api/v1/campaigns/{campaignCode}/prospects`
+- `GET /api/v1/campaigns/{campaignCode}/prospects?page=1&pageSize=20`
 
 All requests require `Authorization: Bearer <token>`. The test tokens from the brief are configured in `TestPromoterTokenResolver`.
 
-The external route and JSON names remain in Spanish because they are part of the required contract. Internal code, types, and documentation remain in English. Registration errors map to `401`, `403`, `404`, `409`, or `422` using the documented error envelope.
+The route and query parameter names are in English. The request and response JSON names remain aligned with the original exercise contract for now. Registration errors map to `401`, `403`, `404`, `409`, or `422` using the documented error envelope.

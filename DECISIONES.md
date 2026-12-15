@@ -116,9 +116,9 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 - **Topic:** architecture | design
 - **Context:** The brief defines exactly two HTTP endpoints and uses Spanish route and JSON names.
 - **Alternatives considered:** Translate the external contract to English (breaks the stated API contract); use controllers (adds ceremony for two endpoints); use Minimal APIs with internal English types.
-- **Decision:** Use Minimal APIs, keep internal code in English, and preserve the Spanish route and JSON names at the boundary.
-- **Why:** It satisfies the contract while keeping the codebase consistent with the English naming requirement.
-- **Consequences and trade-offs:** The boundary intentionally mixes Spanish contract names with English implementation names; this is documented and isolated in API contracts.
+- **Decision:** Use Minimal APIs with English route and query parameter names, while temporarily preserving the original JSON property names.
+- **Why:** The endpoint URLs should follow the project's English naming convention, while the existing request and response payloads remain compatible with the exercise contract.
+- **Consequences and trade-offs:** The boundary currently has English URLs and Spanish JSON properties; a later contract decision can translate the payload names as well.
 - **Where it appears:** `Api/Endpoints/ProspectEndpoints.cs` and `Api/Contracts/ProspectContracts.cs`.
 
 ### D-12 Test token resolver for the exercise
