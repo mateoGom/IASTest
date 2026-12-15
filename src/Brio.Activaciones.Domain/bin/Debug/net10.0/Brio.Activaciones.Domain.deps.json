@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Brio.Activaciones.Domain/1.0.0": {
+        "runtime": {
+          "Brio.Activaciones.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Brio.Activaciones.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

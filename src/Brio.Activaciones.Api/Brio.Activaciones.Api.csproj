@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>Brio.Activaciones.Api</RootNamespace>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Brio.Activaciones.Application\Brio.Activaciones.Application.csproj" />
+    <ProjectReference Include="..\Brio.Activaciones.Infrastructure\Brio.Activaciones.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

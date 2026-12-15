@@ -1,0 +1,12 @@
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Domain\bin\Debug\net10.0\Brio.Activaciones.Domain.deps.json
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Domain\bin\Debug\net10.0\Brio.Activaciones.Domain.dll
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Domain\bin\Debug\net10.0\Brio.Activaciones.Domain.pdb
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Domain\obj\Debug\net10.0\Brio.Activaciones.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Domain\obj\Debug\net10.0\Brio.Activaciones.Domain.AssemblyInfoInputs.cache
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Domain\obj\Debug\net10.0\Brio.Activaciones.Domain.AssemblyInfo.cs
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Domain\obj\Debug\net10.0\Brio.Activaciones.Domain.csproj.CoreCompileInputs.cache
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Domain\obj\Debug\net10.0\Brio.Activaciones.Domain.dll
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Domain\obj\Debug\net10.0\refint\Brio.Activaciones.Domain.dll
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Domain\obj\Debug\net10.0\Brio.Activaciones.Domain.pdb
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Domain\obj\Debug\net10.0\ref\Brio.Activaciones.Domain.dll
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Domain\obj\Debug\net10.0\Brio.Act.B87AFAEF.Up2Date

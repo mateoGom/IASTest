@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Brio.Activaciones.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Brio.Activaciones.Domain\Brio.Activaciones.Domain.csproj" />
+  </ItemGroup>
+</Project>

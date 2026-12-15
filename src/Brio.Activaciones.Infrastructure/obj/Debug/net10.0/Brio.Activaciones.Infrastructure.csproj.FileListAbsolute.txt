@@ -1,0 +1,17 @@
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\bin\Debug\net10.0\Brio.Activaciones.Infrastructure.deps.json
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\bin\Debug\net10.0\Brio.Activaciones.Infrastructure.dll
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\bin\Debug\net10.0\Brio.Activaciones.Infrastructure.pdb
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\bin\Debug\net10.0\Brio.Activaciones.Application.dll
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\bin\Debug\net10.0\Brio.Activaciones.Domain.dll
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\bin\Debug\net10.0\Brio.Activaciones.Application.pdb
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\bin\Debug\net10.0\Brio.Activaciones.Domain.pdb
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\obj\Debug\net10.0\Brio.Activaciones.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\obj\Debug\net10.0\Brio.Activaciones.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\obj\Debug\net10.0\Brio.Activaciones.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\obj\Debug\net10.0\Brio.Activaciones.Infrastructure.AssemblyInfo.cs
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\obj\Debug\net10.0\Brio.Activaciones.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\obj\Debug\net10.0\Brio.Act.EA890D4B.Up2Date
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\obj\Debug\net10.0\Brio.Activaciones.Infrastructure.dll
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\obj\Debug\net10.0\refint\Brio.Activaciones.Infrastructure.dll
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\obj\Debug\net10.0\Brio.Activaciones.Infrastructure.pdb
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Infrastructure\obj\Debug\net10.0\ref\Brio.Activaciones.Infrastructure.dll

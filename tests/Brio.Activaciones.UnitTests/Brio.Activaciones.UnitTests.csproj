@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Brio.Activaciones.UnitTests</RootNamespace>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Brio.Activaciones.Application\Brio.Activaciones.Application.csproj" />
+    <ProjectReference Include="..\..\src\Brio.Activaciones.Domain\Brio.Activaciones.Domain.csproj" />
+  </ItemGroup>
+</Project>

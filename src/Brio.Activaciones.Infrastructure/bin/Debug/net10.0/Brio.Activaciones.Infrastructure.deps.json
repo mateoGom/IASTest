@@ -1,0 +1,56 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Brio.Activaciones.Infrastructure/1.0.0": {
+        "dependencies": {
+          "Brio.Activaciones.Application": "1.0.0",
+          "Brio.Activaciones.Domain": "1.0.0"
+        },
+        "runtime": {
+          "Brio.Activaciones.Infrastructure.dll": {}
+        }
+      },
+      "Brio.Activaciones.Application/1.0.0": {
+        "dependencies": {
+          "Brio.Activaciones.Domain": "1.0.0"
+        },
+        "runtime": {
+          "Brio.Activaciones.Application.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "Brio.Activaciones.Domain/1.0.0": {
+        "runtime": {
+          "Brio.Activaciones.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Brio.Activaciones.Infrastructure/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Brio.Activaciones.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Brio.Activaciones.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
