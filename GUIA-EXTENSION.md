@@ -2,6 +2,8 @@
 
 This feature is intentionally not implemented. The following steps describe how to add it without bypassing the existing layers.
 
+The existing listing flow is located under `Application/Prospects/ListProspects/`; keep its masked projection unchanged when adding actions to the prospect list.
+
 ## Expected behavior
 
 Add an authenticated endpoint that revokes one channel for a prospect in a campaign. The operation must be idempotent: revoking an already revoked channel succeeds without changing unrelated channels.

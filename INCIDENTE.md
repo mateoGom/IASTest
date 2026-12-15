@@ -24,6 +24,8 @@ The root cause was a server/database design failure: an unbounded or inefficient
 - The domain and application flow detect an existing prospect by campaign and document before claiming a gift.
 - The result explicitly distinguishes `AlreadyRegistered` and sets `GiftDelivered` to `false` for duplicates.
 - The registration store contract allows campaign gift claiming and prospect creation to be committed atomically.
+- The listing use case avoids a total-count query and requests only one extra row for `HasNextPage`.
+- The listing response masks personal data before it can reach the API boundary.
 
 ## Actions still required
 
@@ -32,3 +34,4 @@ The root cause was a server/database design failure: an unbounded or inefficient
 - Replace expensive offset/count list queries with an indexed, bounded query and a suitable pagination strategy.
 - Add a read cache or throttling policy consistent with the 30-second tablet refresh limit.
 - Measure registration and list p95 under the required dataset and concurrent tablet load.
+- Add and verify an index that supports campaign filtering and recent-first ordering without a large sort.

@@ -51,6 +51,26 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 - **Consequences and trade-offs:** Infrastructure must translate a unique-key conflict into the same duplicate outcome.
 - **Where it appears:** `FindByDocumentAsync` and the README persistence note.
 
+### D-05 Bounded pagination without a total count
+
+- **Topic:** performance | security
+- **Context:** The brief requires recent-first pages, a maximum page size of 50, and support for 240,000 prospects.
+- **Alternatives considered:** Return a total count on every request (adds an expensive count query); use an unbounded page size (increases tablet payload and database work).
+- **Decision:** Validate a maximum page size of 50 and fetch one extra record to calculate `HasNextPage`.
+- **Why:** It avoids the expensive count observed in the incident and keeps each response bounded.
+- **Consequences and trade-offs:** The client does not receive an exact total; infrastructure must provide an indexed ordered query.
+- **Where it appears:** `src/Brio.Activaciones.Application/Prospects/ListProspects/`.
+
+### D-06 Mask data in the application projection
+
+- **Topic:** security | design
+- **Context:** The brief forbids sending complete personal data back to the tablet.
+- **Alternatives considered:** Return domain entities and mask in the client (leaks sensitive data); return complete data from infrastructure (widens the exposure boundary).
+- **Decision:** Map store entries to a dedicated `ProspectListItem` with masked document, phone, email, and name values.
+- **Why:** The API receives a safe projection by construction and the client cannot accidentally display complete values.
+- **Consequences and trade-offs:** The masking format is part of the application contract and must be covered by API tests.
+- **Where it appears:** `ListProspectsHandler` and `ListProspectsResult`.
+
 ## Out of scope for this change
 
 - HTTP endpoint mapping and error response contracts.

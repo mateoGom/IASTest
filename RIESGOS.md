@@ -8,4 +8,6 @@
 | A stale policy version is accepted. | Medium | High | Compare the command version with the campaign current version in the application flow. | Test with an outdated policy version and expect validation failure. |
 | Campaign assignment is bypassed. | Medium | High | Check promoter assignment before registration and keep authentication outside the domain model. | Test an authenticated promoter assigned to another campaign. |
 | Large campaign lists overload the database. | High | High | Use covering indexes, bounded queries, refresh throttling, and measured caching. | Load test with 240,000 prospects and verify the required p95. |
+| A listing projection exposes complete personal data. | Medium | High | Use `ProspectListItem` masking in the application layer and select only required fields. | Assert that list responses contain no complete document, phone number, or email. |
+| Offset pagination becomes slow on deep pages. | Medium | Medium | Start with bounded indexed pagination and replace offset with a seek cursor if measurements require it. | Benchmark shallow and deep pages against the full UNI-27 dataset. |
 | A future or mismatched timezone causes incorrect validity or age decisions. | Medium | Medium | Use a single clock abstraction and explicit `DateTimeOffset` values. | Boundary tests around campaign start/end and birthdays. |
