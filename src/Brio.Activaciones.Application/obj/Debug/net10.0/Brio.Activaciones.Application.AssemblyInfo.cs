@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Brio.Activaciones.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cbe439ac909e254807be908cf8ed246915ceb3a4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+374de84b9a9464491ef2ad3f9d354f2dd22c91ef")]
 [assembly: System.Reflection.AssemblyProductAttribute("Brio.Activaciones.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Brio.Activaciones.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -10,7 +10,7 @@ The current implementation includes:
 - Domain models for campaigns and prospects.
 - The application use case for registering a prospect.
 - The application use case for listing campaign prospects.
-- SQLite database infrastructure with Entity Framework Core.
+- SQL Server database infrastructure with Entity Framework Core.
 - Validation of campaign assignment, campaign validity, age range, document type, and current policy version.
 - Duplicate detection per campaign and document.
 - Gift allocation through the campaign aggregate.
@@ -54,6 +54,14 @@ Persistence ports live in `Application/Abstractions/Persistence`:
 - `IProspectRepository` reads duplicate identities and recent masked listing projections.
 - `IRegistrationUnitOfWork` commits the campaign gift claim and prospect creation atomically.
 
-The infrastructure project now provides SQLite persistence, indexed queries, a unique campaign/document constraint, transaction handling, and optimistic concurrency protection. The API still needs to call `AddDatabaseInfrastructure` during composition and initialize or migrate the database.
+The infrastructure project now provides SQL Server persistence, indexed queries, a unique campaign/document constraint, transaction handling, and optimistic concurrency protection. The API still needs to call `AddDatabaseInfrastructure` during composition and initialize or migrate the database.
 
-SQLite uses the patched `SQLitePCLRaw.lib.e_sqlite3` 3.53.3 package because the default 2.1.11 native SQLite dependency is affected by a high-severity advisory.
+Configure the SQL Server connection through `ConnectionStrings:Brio`. Example development configuration:
+
+```json
+{
+  "ConnectionStrings": {
+    "Brio": "Server=localhost;Database=BrioActivaciones;Trusted_Connection=True;TrustServerCertificate=True"
+  }
+}
+```

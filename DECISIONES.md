@@ -81,14 +81,14 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 - **Consequences and trade-offs:** Infrastructure has more than one adapter to implement, but each contract is small and testable.
 - **Where it appears:** `src/Brio.Activaciones.Application/Abstractions/Persistence/`.
 
-### D-08 SQLite with EF Core and separate persistence records
+### D-08 SQL Server with EF Core and separate persistence records
 
 - **Topic:** stack | data | security
 - **Context:** The brief requires a real database and the project needs a small local setup suitable for the technical exercise.
 - **Alternatives considered:** PostgreSQL in a container (closer to production but adds setup and delivery overhead); EF Core entities directly in Domain (couples the domain to persistence concerns).
-- **Decision:** Use EF Core SQLite in Infrastructure and map database records separately from domain entities.
-- **Why:** SQLite satisfies the real database requirement with minimal setup, while separate records preserve the domain layer's independence.
-- **Consequences and trade-offs:** SQLite is not the final production scaling choice; the repository ports allow a later provider change.
+- **Decision:** Use EF Core SQL Server in Infrastructure and map database records separately from domain entities.
+- **Why:** SQL Server is the selected database for the solution and separate records preserve the domain layer's independence.
+- **Consequences and trade-offs:** Local development requires a SQL Server instance and a configured connection string; repository ports keep provider details isolated.
 - **Where it appears:** `src/Brio.Activaciones.Infrastructure/Persistence/` and the Infrastructure project file.
 
 ### D-09 Database-level integrity and concurrency
@@ -101,14 +101,14 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 - **Consequences and trade-offs:** A concurrency conflict must be translated by the API into a retryable error; infrastructure tests must verify rollback behavior.
 - **Where it appears:** `BrioDbContext` and `RegistrationUnitOfWork`.
 
-### D-10 Patched SQLite native dependency
+### D-10 SQL Server dependency audit
 
 - **Topic:** security | stack
-- **Context:** The default SQLite native dependency resolved by EF Core 10.0.0 was flagged by NuGet audit with a high-severity vulnerability.
-- **Alternatives considered:** Disable NuGet audit (hides the problem); keep the vulnerable transitive version (unacceptable); explicitly resolve the patched native SQLite package.
-- **Decision:** Pin `SQLitePCLRaw.lib.e_sqlite3` to 3.53.3.
-- **Why:** The build remains auditable and uses a non-vulnerable SQLite native package.
-- **Consequences and trade-offs:** The package override must be rechecked when upgrading EF Core or SQLite packages.
+- **Context:** The SQL Server provider graph resolved an older `System.Security.Cryptography.Pkcs` package that was flagged by NuGet audit.
+- **Alternatives considered:** Disable NuGet audit (hides the issue); keep the vulnerable transitive version (unacceptable); explicitly resolve the patched package.
+- **Decision:** Pin `System.Security.Cryptography.Pkcs` to 9.0.21.
+- **Why:** The package advisory identifies 9.0.21 as the patched version for the affected 9.x range.
+- **Consequences and trade-offs:** The pin must be reviewed when upgrading EF Core or Microsoft.Data.SqlClient.
 - **Where it appears:** `Brio.Activaciones.Infrastructure.csproj`.
 
 ## Out of scope for this change

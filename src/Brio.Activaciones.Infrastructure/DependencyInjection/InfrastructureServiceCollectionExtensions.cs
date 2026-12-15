@@ -15,9 +15,10 @@ public static class InfrastructureServiceCollectionExtensions
         IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("Brio")
-            ?? "Data Source=brio.db";
+            ?? throw new InvalidOperationException(
+                "The 'ConnectionStrings:Brio' SQL Server connection string is required.");
 
-        services.AddDbContext<BrioDbContext>(options => options.UseSqlite(connectionString));
+        services.AddDbContext<BrioDbContext>(options => options.UseSqlServer(connectionString));
         services.AddScoped<ICampaignRepository, CampaignRepository>();
         services.AddScoped<IProspectRepository, ProspectRepository>();
         services.AddScoped<IRegistrationUnitOfWork, RegistrationUnitOfWork>();
