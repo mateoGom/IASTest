@@ -1,5 +1,6 @@
 using Brio.Activaciones.Application.Abstractions;
 using Brio.Activaciones.Application.Common;
+using Brio.Activaciones.Application.Abstractions.Persistence;
 using Brio.Activaciones.Domain.Common;
 using Brio.Activaciones.Domain.Prospects;
 
@@ -7,14 +8,20 @@ namespace Brio.Activaciones.Application.Prospects.RegisterProspect;
 
 public sealed class RegisterProspectHandler
 {
-    private readonly IProspectRegistrationStore registrationStore;
+    private readonly ICampaignRepository campaignRepository;
+    private readonly IProspectRepository prospectRepository;
+    private readonly IRegistrationUnitOfWork unitOfWork;
     private readonly IClock clock;
 
     public RegisterProspectHandler(
-        IProspectRegistrationStore registrationStore,
+        ICampaignRepository campaignRepository,
+        IProspectRepository prospectRepository,
+        IRegistrationUnitOfWork unitOfWork,
         IClock clock)
     {
-        this.registrationStore = registrationStore;
+        this.campaignRepository = campaignRepository;
+        this.prospectRepository = prospectRepository;
+        this.unitOfWork = unitOfWork;
         this.clock = clock;
     }
 
@@ -24,7 +31,7 @@ public sealed class RegisterProspectHandler
     {
         ValidateCommand(command);
 
-        var campaign = await registrationStore.FindCampaignByCodeAsync(
+        var campaign = await campaignRepository.FindByCodeAsync(
             command.CampaignCode,
             cancellationToken);
 
@@ -33,7 +40,7 @@ public sealed class RegisterProspectHandler
             throw new CampaignNotFoundException(command.CampaignCode);
         }
 
-        if (!await registrationStore.IsPromoterAssignedAsync(
+        if (!await campaignRepository.IsPromoterAssignedAsync(
                 command.PromoterId,
                 campaign.Id,
                 cancellationToken))
@@ -58,7 +65,7 @@ public sealed class RegisterProspectHandler
         }
 
         var document = DocumentIdentifier.Create(command.DocumentType, command.DocumentNumber);
-        var existingProspect = await registrationStore.FindByDocumentAsync(
+        var existingProspect = await prospectRepository.FindByDocumentAsync(
             campaign.Id,
             document,
             cancellationToken);
@@ -91,7 +98,7 @@ public sealed class RegisterProspectHandler
             giftDelivered,
             now);
 
-        await registrationStore.SaveAsync(campaign, prospect, cancellationToken);
+        await unitOfWork.CommitRegistrationAsync(campaign, prospect, cancellationToken);
 
         return new RegisterProspectResult(
             prospect.Id,

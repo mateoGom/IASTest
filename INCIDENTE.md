@@ -24,6 +24,7 @@ The root cause was a server/database design failure: an unbounded or inefficient
 - The domain and application flow detect an existing prospect by campaign and document before claiming a gift.
 - The result explicitly distinguishes `AlreadyRegistered` and sets `GiftDelivered` to `false` for duplicates.
 - The registration store contract allows campaign gift claiming and prospect creation to be committed atomically.
+- The persistence boundary now expresses that atomic operation through `IRegistrationUnitOfWork`, separate from campaign and prospect read repositories.
 - The listing use case avoids a total-count query and requests only one extra row for `HasNextPage`.
 - The listing response masks personal data before it can reach the API boundary.
 

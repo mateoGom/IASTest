@@ -39,8 +39,18 @@ dotnet build Brio.Activaciones.sln
 
 ## Registration use case
 
-`RegisterProspectHandler` coordinates the registration flow. Infrastructure will implement `IProspectRegistrationStore` and must persist the campaign gift claim and prospect creation in one transaction. The database must also enforce a unique constraint on `(CampaignId, DocumentType, DocumentNumber)` to protect against concurrent duplicate submissions.
+`RegisterProspectHandler` coordinates the registration flow through `ICampaignRepository`, `IProspectRepository`, and `IRegistrationUnitOfWork`. Infrastructure must persist the campaign gift claim and prospect creation in one transaction. The database must also enforce a unique constraint on `(CampaignId, DocumentType, DocumentNumber)` to protect against concurrent duplicate submissions.
 
 ## Prospect listing use case
 
 `ListProspectsHandler` authorizes the promoter, validates the page parameters, requests one extra row to determine `HasNextPage`, and maps only masked data to the response. The listing store must query by campaign ordered by `RegisteredAt` descending and should project only the fields required by `ProspectListEntry`. The maximum page size is 50.
+
+## Persistence abstractions
+
+Persistence ports live in `Application/Abstractions/Persistence`:
+
+- `ICampaignRepository` reads campaigns and promoter assignments.
+- `IProspectRepository` reads duplicate identities and recent masked listing projections.
+- `IRegistrationUnitOfWork` commits the campaign gift claim and prospect creation atomically.
+
+The infrastructure project currently contains no database implementation. It must provide indexed queries, a unique campaign/document constraint, transaction handling, and optimistic or pessimistic concurrency protection before the API is enabled.

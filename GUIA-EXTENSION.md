@@ -4,6 +4,8 @@ This feature is intentionally not implemented. The following steps describe how 
 
 The existing listing flow is located under `Application/Prospects/ListProspects/`; keep its masked projection unchanged when adding actions to the prospect list.
 
+Use `IProspectRepository` for prospect reads and updates. Do not add database or ORM calls to the endpoint or handler. If the new action changes state, define its transaction boundary explicitly through an application persistence port.
+
 ## Expected behavior
 
 Add an authenticated endpoint that revokes one channel for a prospect in a campaign. The operation must be idempotent: revoking an already revoked channel succeeds without changing unrelated channels.

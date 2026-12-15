@@ -1,5 +1,6 @@
 using Brio.Activaciones.Application.Abstractions;
 using Brio.Activaciones.Application.Common;
+using Brio.Activaciones.Application.Abstractions.Persistence;
 using Brio.Activaciones.Domain.Common;
 
 namespace Brio.Activaciones.Application.Prospects.ListProspects;
@@ -8,11 +9,15 @@ public sealed class ListProspectsHandler
 {
     public const int MaximumPageSize = 50;
 
-    private readonly IProspectListingStore listingStore;
+    private readonly ICampaignRepository campaignRepository;
+    private readonly IProspectRepository prospectRepository;
 
-    public ListProspectsHandler(IProspectListingStore listingStore)
+    public ListProspectsHandler(
+        ICampaignRepository campaignRepository,
+        IProspectRepository prospectRepository)
     {
-        this.listingStore = listingStore;
+        this.campaignRepository = campaignRepository;
+        this.prospectRepository = prospectRepository;
     }
 
     public async Task<ListProspectsResult> HandleAsync(
@@ -21,7 +26,7 @@ public sealed class ListProspectsHandler
     {
         ValidateQuery(query);
 
-        var campaign = await listingStore.FindCampaignByCodeAsync(
+        var campaign = await campaignRepository.FindByCodeAsync(
             query.CampaignCode,
             cancellationToken);
 
@@ -30,7 +35,7 @@ public sealed class ListProspectsHandler
             throw new CampaignNotFoundException(query.CampaignCode);
         }
 
-        if (!await listingStore.IsPromoterAssignedAsync(
+        if (!await campaignRepository.IsPromoterAssignedAsync(
                 query.PromoterId,
                 campaign.Id,
                 cancellationToken))
@@ -39,7 +44,7 @@ public sealed class ListProspectsHandler
         }
 
         var skip = checked((query.Page - 1) * query.PageSize);
-        var entries = await listingStore.ListAsync(
+        var entries = await prospectRepository.ListAsync(
             campaign.Id,
             skip,
             query.PageSize + 1,

@@ -26,10 +26,10 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 - **Topic:** data | security | performance
 - **Context:** A gift must not be claimed without a prospect, and a prospect must not be created without a consistent gift decision.
 - **Alternatives considered:** Separate campaign update and prospect insert (can leave partial state); let the API coordinate both repositories (leaks transaction concerns upward).
-- **Decision:** `IProspectRegistrationStore.SaveAsync` receives the campaign and prospect together.
+- **Decision:** `IRegistrationUnitOfWork.CommitRegistrationAsync` receives the campaign and prospect together, while campaign and prospect reads use separate repositories.
 - **Why:** The infrastructure implementation can commit both changes in one transaction and enforce concurrency at the database boundary.
 - **Consequences and trade-offs:** The port is intentionally tailored to this use case and must be implemented with a unique constraint and concurrency-safe update.
-- **Where it appears:** `src/Brio.Activaciones.Application/Abstractions/IProspectRegistrationStore.cs`.
+- **Where it appears:** `src/Brio.Activaciones.Application/Abstractions/Persistence/`.
 
 ### D-03 Policy evidence is part of the prospect model
 
@@ -70,6 +70,16 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 - **Why:** The API receives a safe projection by construction and the client cannot accidentally display complete values.
 - **Consequences and trade-offs:** The masking format is part of the application contract and must be covered by API tests.
 - **Where it appears:** `ListProspectsHandler` and `ListProspectsResult`.
+
+### D-07 Separate repositories from the transaction boundary
+
+- **Topic:** architecture | data
+- **Context:** Registration and listing need different read/write operations, while gift allocation and prospect creation must commit together.
+- **Alternatives considered:** One large application store (simple wiring but couples unrelated operations); direct ORM access from handlers (leaks persistence details and makes testing harder).
+- **Decision:** Expose `ICampaignRepository`, `IProspectRepository`, and `IRegistrationUnitOfWork` as application ports.
+- **Why:** The interfaces express the required persistence behavior without prescribing an ORM or database engine.
+- **Consequences and trade-offs:** Infrastructure has more than one adapter to implement, but each contract is small and testable.
+- **Where it appears:** `src/Brio.Activaciones.Application/Abstractions/Persistence/`.
 
 ## Out of scope for this change
 
