@@ -15,3 +15,4 @@ C:\Users\matem\Documents\IASTest\tests\Brio.Activaciones.UnitTests\obj\Debug\net
 C:\Users\matem\Documents\IASTest\tests\Brio.Activaciones.UnitTests\obj\Debug\net10.0\refint\Brio.Activaciones.UnitTests.dll
 C:\Users\matem\Documents\IASTest\tests\Brio.Activaciones.UnitTests\obj\Debug\net10.0\Brio.Activaciones.UnitTests.pdb
 C:\Users\matem\Documents\IASTest\tests\Brio.Activaciones.UnitTests\obj\Debug\net10.0\ref\Brio.Activaciones.UnitTests.dll
+C:\Users\matem\Documents\IASTest\tests\Brio.Activaciones.UnitTests\obj\Debug\net10.0\Brio.Activaciones.UnitTests.sourcelink.json

@@ -45,3 +45,4 @@ C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Api\obj\Debug\net10.0\ref
 C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Api\obj\Debug\net10.0\Brio.Activaciones.Api.pdb
 C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Api\obj\Debug\net10.0\Brio.Activaciones.Api.genruntimeconfig.cache
 C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Api\obj\Debug\net10.0\ref\Brio.Activaciones.Api.dll
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Api\obj\Debug\net10.0\Brio.Activaciones.Api.sourcelink.json
