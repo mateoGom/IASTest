@@ -27,6 +27,8 @@ The root cause was a server/database design failure: an unbounded or inefficient
 - The persistence boundary now expresses that atomic operation through `IRegistrationUnitOfWork`, separate from campaign and prospect read repositories.
 - The listing use case avoids a total-count query and requests only one extra row for `HasNextPage`.
 - The listing response masks personal data before it can reach the API boundary.
+- The database infrastructure adds a campaign/registered-at index and avoids a total-count query for listing.
+- The registration unit of work uses a conditional campaign update and transaction to prevent quota overselling.
 
 ## Actions still required
 
@@ -36,3 +38,4 @@ The root cause was a server/database design failure: an unbounded or inefficient
 - Add a read cache or throttling policy consistent with the 30-second tablet refresh limit.
 - Measure registration and list p95 under the required dataset and concurrent tablet load.
 - Add and verify an index that supports campaign filtering and recent-first ordering without a large sort.
+- Add the database unique constraint and transaction behavior to automated integration tests.

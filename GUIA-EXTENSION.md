@@ -6,6 +6,8 @@ The existing listing flow is located under `Application/Prospects/ListProspects/
 
 Use `IProspectRepository` for prospect reads and updates. Do not add database or ORM calls to the endpoint or handler. If the new action changes state, define its transaction boundary explicitly through an application persistence port.
 
+Implement the persistence adapter in `Infrastructure/Persistence` and register it through `AddDatabaseInfrastructure`. Do not expose `BrioDbContext` outside Infrastructure. Add a migration or schema update for any new table or index, then cover the transaction and authorization rules with integration tests.
+
 ## Expected behavior
 
 Add an authenticated endpoint that revokes one channel for a prospect in a campaign. The operation must be idempotent: revoking an already revoked channel succeeds without changing unrelated channels.

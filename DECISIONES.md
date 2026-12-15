@@ -81,10 +81,40 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 - **Consequences and trade-offs:** Infrastructure has more than one adapter to implement, but each contract is small and testable.
 - **Where it appears:** `src/Brio.Activaciones.Application/Abstractions/Persistence/`.
 
+### D-08 SQLite with EF Core and separate persistence records
+
+- **Topic:** stack | data | security
+- **Context:** The brief requires a real database and the project needs a small local setup suitable for the technical exercise.
+- **Alternatives considered:** PostgreSQL in a container (closer to production but adds setup and delivery overhead); EF Core entities directly in Domain (couples the domain to persistence concerns).
+- **Decision:** Use EF Core SQLite in Infrastructure and map database records separately from domain entities.
+- **Why:** SQLite satisfies the real database requirement with minimal setup, while separate records preserve the domain layer's independence.
+- **Consequences and trade-offs:** SQLite is not the final production scaling choice; the repository ports allow a later provider change.
+- **Where it appears:** `src/Brio.Activaciones.Infrastructure/Persistence/` and the Infrastructure project file.
+
+### D-09 Database-level integrity and concurrency
+
+- **Topic:** data | performance | security
+- **Context:** Repeated tablet submissions and up to 40 concurrent tablets must never exceed the gift quota or create duplicate prospects.
+- **Alternatives considered:** Application checks only (racy under concurrent requests); database transaction without a unique index (does not fully protect duplicate identity).
+- **Decision:** Add a unique campaign/document index, a campaign/registered-at listing index, and an optimistic conditional campaign update inside a transaction.
+- **Why:** The database remains the final authority when multiple application instances or tablets race.
+- **Consequences and trade-offs:** A concurrency conflict must be translated by the API into a retryable error; infrastructure tests must verify rollback behavior.
+- **Where it appears:** `BrioDbContext` and `RegistrationUnitOfWork`.
+
+### D-10 Patched SQLite native dependency
+
+- **Topic:** security | stack
+- **Context:** The default SQLite native dependency resolved by EF Core 10.0.0 was flagged by NuGet audit with a high-severity vulnerability.
+- **Alternatives considered:** Disable NuGet audit (hides the problem); keep the vulnerable transitive version (unacceptable); explicitly resolve the patched native SQLite package.
+- **Decision:** Pin `SQLitePCLRaw.lib.e_sqlite3` to 3.53.3.
+- **Why:** The build remains auditable and uses a non-vulnerable SQLite native package.
+- **Consequences and trade-offs:** The package override must be rechecked when upgrading EF Core or SQLite packages.
+- **Where it appears:** `Brio.Activaciones.Infrastructure.csproj`.
+
 ## Out of scope for this change
 
 - HTTP endpoint mapping and error response contracts.
-- Database implementation, migrations, seed data, and concurrency tokens.
+- Database migrations, seed data, and API startup initialization.
 - Authentication token parsing and campaign assignment storage.
 - Automated tests and performance measurements.
 
