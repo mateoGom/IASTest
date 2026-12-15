@@ -69,7 +69,7 @@ The SQL Server scripts are in `database/`:
 1. Run `database/schema.sql` against the database created by the operator.
 2. Run `database/seed.sql` to load the exercise campaigns, assignments, examples, and synthetic `UNI-27` records.
 
-The scripts do not create or drop a database and do not use Entity Framework migrations.
+The schema script creates `BrioActivaciones` if it does not exist, never drops it, and does not use Entity Framework migrations.
 
 Configure the SQL Server connection through `ConnectionStrings:Brio`. Example development configuration:
 

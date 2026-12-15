@@ -1,7 +1,16 @@
 /*
    Brio Activaciones - SQL Server schema
-   Run this script after creating and selecting the target database.
+   This script creates the database if it does not exist, then creates its schema.
 */
+
+IF DB_ID(N'BrioActivaciones') IS NULL
+BEGIN
+    EXEC(N'CREATE DATABASE [BrioActivaciones]');
+END;
+GO
+
+USE [BrioActivaciones];
+GO
 
 IF OBJECT_ID(N'dbo.campaigns', N'U') IS NULL
 BEGIN

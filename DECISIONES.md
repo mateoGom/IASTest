@@ -114,11 +114,11 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 ### D-11 Operator-owned SQL schema and scripts
 
 - **Topic:** data | operation
-- **Context:** The database will be created and managed by the operator instead of by the application.
-- **Alternatives considered:** Entity Framework migrations (convenient but couples deployment to application startup); application-created schema (unsafe for an operator-managed SQL Server).
-- **Decision:** Provide explicit SQL Server `schema.sql` and `seed.sql` scripts without database creation, dropping, or migrations.
-- **Why:** The operator controls the database lifecycle and can review the schema and seed operations before execution.
-- **Consequences and trade-offs:** Deployment must run the scripts in order and keep schema changes under database change control.
+- **Context:** The database must be provisioned through an explicit SQL Server script instead of application startup or Entity Framework migrations.
+- **Alternatives considered:** Entity Framework migrations (convenient but couples deployment to application startup); application-created schema (unsafe and opaque for database operations); an explicit idempotent schema script.
+- **Decision:** Provide `schema.sql` that creates `BrioActivaciones` if absent and then creates the schema; provide `seed.sql` for data loading. Neither script drops the database.
+- **Why:** The database lifecycle remains explicit and reviewable while a clean environment can be provisioned with one schema command.
+- **Consequences and trade-offs:** The database name is currently fixed as `BrioActivaciones`; deployments using another name must edit the script before execution.
 - **Where it appears:** `database/schema.sql`, `database/seed.sql`, and `database/README.md`.
 
 ### D-11 Minimal API with contract-compatible external names
