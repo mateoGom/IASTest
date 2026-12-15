@@ -12,6 +12,7 @@ BEGIN TRANSACTION;
 DECLARE @PdvCampaignId UNIQUEIDENTIFIER = '11111111-1111-1111-1111-111111111111';
 DECLARE @UniCampaignId UNIQUEIDENTIFIER = '22222222-2222-2222-2222-222222222222';
 DECLARE @FerCampaignId UNIQUEIDENTIFIER = '33333333-3333-3333-3333-333333333333';
+DECLARE @SyntheticProspectsToInsert INT = 20;
 
 IF NOT EXISTS (SELECT 1 FROM dbo.campaigns WHERE Code = N'PDV-27')
 BEGIN
@@ -172,15 +173,15 @@ FROM
 WHERE NOT EXISTS (SELECT 1 FROM dbo.prospects P WHERE P.Id = V.Id);
 
 /*
-   The brief states 239,998 synthetic web prospects and also lists three UNI-27 examples.
-   To preserve the stated total of 240,000 prospects, this generates 239,997 additional rows.
+   Development seed: insert a small synthetic sample by default.
+   Set @SyntheticProspectsToInsert to 239997 for the full performance dataset.
 */
 ;WITH Digits AS
 (
     SELECT D FROM (VALUES (0), (1), (2), (3), (4), (5), (6), (7), (8), (9)) V(D)
 ), Numbers AS
 (
-    SELECT TOP (239997)
+    SELECT TOP (@SyntheticProspectsToInsert)
         ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS N
     FROM Digits A
     CROSS JOIN Digits B

@@ -116,7 +116,7 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 - **Topic:** data | operation
 - **Context:** The database must be provisioned through an explicit SQL Server script instead of application startup or Entity Framework migrations.
 - **Alternatives considered:** Entity Framework migrations (convenient but couples deployment to application startup); application-created schema (unsafe and opaque for database operations); an explicit idempotent schema script.
-- **Decision:** Provide `schema.sql` that creates `BrioActivaciones` if absent and then creates the schema; provide `seed.sql` for data loading. Neither script drops the database.
+- **Decision:** Provide `schema.sql` that creates `BrioActivaciones` if absent and then creates the schema; provide `seed.sql` for data loading. The backend maps explicitly to these tables and does not create, migrate, or drop the database at startup.
 - **Why:** The database lifecycle remains explicit and reviewable while a clean environment can be provisioned with one schema command.
 - **Consequences and trade-offs:** The database name is currently fixed as `BrioActivaciones`; deployments using another name must edit the script before execution.
 - **Where it appears:** `database/schema.sql`, `database/seed.sql`, and `database/README.md`.

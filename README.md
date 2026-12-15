@@ -60,16 +60,18 @@ Persistence ports live in `Application/Abstractions/Persistence`:
 - `IProspectRepository` reads duplicate identities and recent masked listing projections.
 - `IRegistrationUnitOfWork` commits the campaign gift claim and prospect creation atomically.
 
-The infrastructure project now provides SQL Server persistence, indexed queries, a unique campaign/document constraint, transaction handling, and optimistic concurrency protection. The API calls `AddDatabaseInfrastructure` during composition; database initialization or migrations are still pending.
+The infrastructure project now provides SQL Server persistence compatible with `database/schema.sql`, indexed queries, a unique campaign/document constraint, transaction handling, and optimistic concurrency protection. The API calls `AddDatabaseInfrastructure` during composition; database initialization remains an explicit SQL script step.
 
 ## Database scripts
 
 The SQL Server scripts are in `database/`:
 
 1. Run `database/schema.sql` against the database created by the operator.
-2. Run `database/seed.sql` to load the exercise campaigns, assignments, examples, and synthetic `UNI-27` records.
+2. Run `database/seed.sql` to load the exercise campaigns, assignments, examples, and 20 synthetic `UNI-27` records.
 
 The schema script creates `BrioActivaciones` if it does not exist, never drops it, and does not use Entity Framework migrations.
+
+Set `@SyntheticProspectsToInsert` to `239997` in `seed.sql` only when the full performance dataset is required.
 
 Configure the SQL Server connection through `ConnectionStrings:Brio`. Example development configuration:
 
@@ -80,6 +82,8 @@ Configure the SQL Server connection through `ConnectionStrings:Brio`. Example de
   }
 }
 ```
+
+After running `database/schema.sql` and `database/seed.sql`, start the API with the same `ConnectionStrings:Brio` value. The application does not create, migrate, or drop the database at startup.
 
 ## HTTP API
 

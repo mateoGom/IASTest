@@ -36,6 +36,10 @@ public sealed class BrioDbContext : DbContext
             entity.HasKey(assignment => new { assignment.CampaignId, assignment.PromoterId });
             entity.HasIndex(assignment => assignment.PromoterId);
             entity.Property(assignment => assignment.PromoterId).HasMaxLength(50).IsRequired();
+            entity.HasOne<CampaignRecord>()
+                .WithMany()
+                .HasForeignKey(assignment => assignment.CampaignId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<ProspectRecord>(entity =>
@@ -49,6 +53,10 @@ public sealed class BrioDbContext : DbContext
                 prospect.DocumentNumber
             }).IsUnique();
             entity.HasIndex(prospect => new { prospect.CampaignId, prospect.RegisteredAt });
+            entity.HasOne<CampaignRecord>()
+                .WithMany()
+                .HasForeignKey(prospect => prospect.CampaignId)
+                .OnDelete(DeleteBehavior.Restrict);
             entity.Property(prospect => prospect.DocumentNumber).HasMaxLength(12).IsRequired();
             entity.Property(prospect => prospect.FirstName).HasMaxLength(150).IsRequired();
             entity.Property(prospect => prospect.LastName).HasMaxLength(150).IsRequired();

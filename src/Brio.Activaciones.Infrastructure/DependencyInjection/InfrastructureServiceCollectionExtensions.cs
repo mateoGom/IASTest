@@ -18,7 +18,12 @@ public static class InfrastructureServiceCollectionExtensions
             ?? throw new InvalidOperationException(
                 "The 'ConnectionStrings:Brio' SQL Server connection string is required.");
 
-        services.AddDbContext<BrioDbContext>(options => options.UseSqlServer(connectionString));
+        services.AddDbContext<BrioDbContext>(options => options.UseSqlServer(
+            connectionString,
+            sqlServerOptions => sqlServerOptions.EnableRetryOnFailure(
+                maxRetryCount: 5,
+                maxRetryDelay: TimeSpan.FromSeconds(10),
+                errorNumbersToAdd: null)));
         services.AddScoped<ICampaignRepository, CampaignRepository>();
         services.AddScoped<IProspectRepository, ProspectRepository>();
         services.AddScoped<IRegistrationUnitOfWork, RegistrationUnitOfWork>();
