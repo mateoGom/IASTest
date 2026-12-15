@@ -8,6 +8,8 @@ Use `IProspectRepository` for prospect reads and updates. Do not add database or
 
 Implement the persistence adapter in `Infrastructure/Persistence` and register it through `AddDatabaseInfrastructure`. Do not expose `BrioDbContext` outside Infrastructure. Add a migration or schema update for any new table or index, then cover the transaction and authorization rules with integration tests.
 
+For API work, add routes in `Api/Endpoints` and external request/response types in `Api/Contracts`. Preserve the Spanish names required by the current contract, map bearer identity to the Application command, and use the existing error envelope. Do not put domain rules or database calls in an endpoint.
+
 ## Expected behavior
 
 Add an authenticated endpoint that revokes one channel for a prospect in a campaign. The operation must be idempotent: revoking an already revoked channel succeeds without changing unrelated channels.

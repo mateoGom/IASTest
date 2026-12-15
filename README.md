@@ -11,13 +11,15 @@ The current implementation includes:
 - The application use case for registering a prospect.
 - The application use case for listing campaign prospects.
 - SQL Server database infrastructure with Entity Framework Core.
+- Minimal API endpoints for prospect registration and listing.
+- Bearer token validation for the provided promoter test tokens.
 - Validation of campaign assignment, campaign validity, age range, document type, and current policy version.
 - Duplicate detection per campaign and document.
 - Gift allocation through the campaign aggregate.
 - Policy consent evidence with version, timestamp, and promoter identifier.
 - Masked prospect list projections with bounded pagination.
 
-HTTP endpoints, authentication, seed data, migrations, and automated tests are not implemented yet.
+Seed data, migrations, and automated tests are not implemented yet.
 
 ## Project structure
 
@@ -54,7 +56,7 @@ Persistence ports live in `Application/Abstractions/Persistence`:
 - `IProspectRepository` reads duplicate identities and recent masked listing projections.
 - `IRegistrationUnitOfWork` commits the campaign gift claim and prospect creation atomically.
 
-The infrastructure project now provides SQL Server persistence, indexed queries, a unique campaign/document constraint, transaction handling, and optimistic concurrency protection. The API still needs to call `AddDatabaseInfrastructure` during composition and initialize or migrate the database.
+The infrastructure project now provides SQL Server persistence, indexed queries, a unique campaign/document constraint, transaction handling, and optimistic concurrency protection. The API calls `AddDatabaseInfrastructure` during composition; database initialization or migrations are still pending.
 
 Configure the SQL Server connection through `ConnectionStrings:Brio`. Example development configuration:
 
@@ -65,3 +67,14 @@ Configure the SQL Server connection through `ConnectionStrings:Brio`. Example de
   }
 }
 ```
+
+## HTTP API
+
+The two endpoints from the brief are available under `/api/v1`:
+
+- `POST /api/v1/campanas/{codigoCampana}/prospectos`
+- `GET /api/v1/campanas/{codigoCampana}/prospectos?pagina=1&tamano=20`
+
+All requests require `Authorization: Bearer <token>`. The test tokens from the brief are configured in `TestPromoterTokenResolver`.
+
+The external route and JSON names remain in Spanish because they are part of the required contract. Internal code, types, and documentation remain in English. Registration errors map to `401`, `403`, `404`, `409`, or `422` using the documented error envelope.

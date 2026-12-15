@@ -29,6 +29,8 @@ The root cause was a server/database design failure: an unbounded or inefficient
 - The listing response masks personal data before it can reach the API boundary.
 - The database infrastructure adds a campaign/registered-at index and avoids a total-count query for listing.
 - The registration unit of work uses a conditional campaign update and transaction to prevent quota overselling.
+- The API returns a distinct duplicate result and maps concurrency conflicts to `409` instead of allowing an ambiguous success response.
+- The API does not log request bodies and listing responses use the masked application projection.
 
 ## Actions still required
 
@@ -39,3 +41,4 @@ The root cause was a server/database design failure: an unbounded or inefficient
 - Measure registration and list p95 under the required dataset and concurrent tablet load.
 - Add and verify an index that supports campaign filtering and recent-first ordering without a large sort.
 - Add the database unique constraint and transaction behavior to automated integration tests.
+- Replace the exercise token resolver with production authentication and add endpoint-level load tests.

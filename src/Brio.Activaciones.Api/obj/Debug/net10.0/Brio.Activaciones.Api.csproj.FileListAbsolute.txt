@@ -87,3 +87,4 @@ C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Api\bin\Debug\net10.0\run
 C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Api\bin\Debug\net10.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
 C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Api\bin\Debug\net10.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
 C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Api\bin\Debug\net10.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\matem\Documents\IASTest\src\Brio.Activaciones.Api\bin\Debug\net10.0\appsettings.json

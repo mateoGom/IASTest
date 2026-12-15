@@ -111,11 +111,31 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 - **Consequences and trade-offs:** The pin must be reviewed when upgrading EF Core or Microsoft.Data.SqlClient.
 - **Where it appears:** `Brio.Activaciones.Infrastructure.csproj`.
 
+### D-11 Minimal API with contract-compatible external names
+
+- **Topic:** architecture | design
+- **Context:** The brief defines exactly two HTTP endpoints and uses Spanish route and JSON names.
+- **Alternatives considered:** Translate the external contract to English (breaks the stated API contract); use controllers (adds ceremony for two endpoints); use Minimal APIs with internal English types.
+- **Decision:** Use Minimal APIs, keep internal code in English, and preserve the Spanish route and JSON names at the boundary.
+- **Why:** It satisfies the contract while keeping the codebase consistent with the English naming requirement.
+- **Consequences and trade-offs:** The boundary intentionally mixes Spanish contract names with English implementation names; this is documented and isolated in API contracts.
+- **Where it appears:** `Api/Endpoints/ProspectEndpoints.cs` and `Api/Contracts/ProspectContracts.cs`.
+
+### D-12 Test token resolver for the exercise
+
+- **Topic:** security | operation
+- **Context:** The brief provides fixed bearer tokens that simulate promoter login and explicitly excludes real authentication provider integration.
+- **Alternatives considered:** Add JWT infrastructure (more realistic but outside the exercise scope); accept any bearer token (unsafe and does not verify assignment identity).
+- **Decision:** Resolve only the three provided tokens to promoter identifiers and let Application plus persistence verify campaign assignment.
+- **Why:** It models the supplied test contract without pretending to implement production identity management.
+- **Consequences and trade-offs:** The resolver must be replaced by a real authentication handler before production use.
+- **Where it appears:** `Api/Authentication/TestPromoterTokenResolver.cs`.
+
 ## Out of scope for this change
 
 - HTTP endpoint mapping and error response contracts.
 - Database migrations, seed data, and API startup initialization.
-- Authentication token parsing and campaign assignment storage.
+- Production authentication and authorization provider integration.
 - Automated tests and performance measurements.
 
 ## If there were more time
