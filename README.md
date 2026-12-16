@@ -95,3 +95,6 @@ The two endpoints from the brief are available under `/api/v1`:
 All requests require `Authorization: Bearer <token>`. The test tokens from the brief are configured in `TestPromoterTokenResolver`.
 
 The route and query parameter names are in English. The request and response JSON names remain aligned with the original exercise contract for now. Registration errors map to `401`, `403`, `404`, `409`, or `422` using the documented error envelope.
+
+
+
