@@ -35,4 +35,6 @@ internal sealed class ProspectRecord
     public bool GiftDelivered { get; set; }
 
     public DateTimeOffset RegisteredAt { get; set; }
+
+    public DateTimeOffset? DeletedAt { get; set; }
 }

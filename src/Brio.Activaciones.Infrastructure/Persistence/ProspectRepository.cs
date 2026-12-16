@@ -25,6 +25,7 @@ internal sealed class ProspectRepository : IProspectRepository
             .AsNoTracking()
             .SingleOrDefaultAsync(
                 prospect => prospect.CampaignId == campaignId
+                    && prospect.DeletedAt == null
                     && prospect.DocumentType == (int)document.Type
                     && prospect.DocumentNumber == document.Number,
                 cancellationToken);
@@ -40,7 +41,7 @@ internal sealed class ProspectRepository : IProspectRepository
     {
         var rows = await dbContext.Prospects
             .AsNoTracking()
-            .Where(prospect => prospect.CampaignId == campaignId)
+            .Where(prospect => prospect.CampaignId == campaignId && prospect.DeletedAt == null)
             .OrderByDescending(prospect => prospect.RegisteredAt)
             .ThenByDescending(prospect => prospect.Id)
             .Skip(skip)
@@ -69,6 +70,15 @@ internal sealed class ProspectRepository : IProspectRepository
                 row.GiftDelivered,
                 row.RegisteredAt))
             .ToArray();
+    }
+
+    public async Task<bool> SoftDeleteAsync(Guid campaignId, Guid prospectId, DateTimeOffset deletedAt, CancellationToken cancellationToken)
+    {
+        var updatedRows = await dbContext.Prospects
+            .Where(prospect => prospect.Id == prospectId && prospect.CampaignId == campaignId && prospect.DeletedAt == null)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(prospect => prospect.DeletedAt, deletedAt), cancellationToken);
+
+        return updatedRows == 1;
     }
 
     private static IReadOnlySet<CommunicationChannel> ParseChannels(string channels)

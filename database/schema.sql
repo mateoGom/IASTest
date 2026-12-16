@@ -82,15 +82,46 @@ BEGIN
         PromoterId NVARCHAR(50) NOT NULL,
         GiftDelivered BIT NOT NULL,
         RegisteredAt DATETIMEOFFSET(7) NOT NULL,
+        DeletedAt DATETIMEOFFSET(7) NULL,
 
         CONSTRAINT PK_prospects PRIMARY KEY (Id),
         CONSTRAINT FK_prospects_Campaign
             FOREIGN KEY (CampaignId) REFERENCES dbo.campaigns (Id),
-        CONSTRAINT UQ_prospects_CampaignDocument
-            UNIQUE (CampaignId, DocumentType, DocumentNumber),
         CONSTRAINT CK_prospects_DocumentType CHECK (DocumentType IN (0, 1, 2, 3)),
         CONSTRAINT CK_prospects_PolicyAccepted CHECK (PolicyAccepted = 1)
     );
+END;
+GO
+
+IF COL_LENGTH(N'dbo.prospects', N'DeletedAt') IS NULL
+BEGIN
+    ALTER TABLE dbo.prospects ADD DeletedAt DATETIMEOFFSET(7) NULL;
+END;
+GO
+
+IF EXISTS
+(
+    SELECT 1
+    FROM sys.key_constraints
+    WHERE name = N'UQ_prospects_CampaignDocument'
+      AND parent_object_id = OBJECT_ID(N'dbo.prospects')
+)
+BEGIN
+    ALTER TABLE dbo.prospects DROP CONSTRAINT UQ_prospects_CampaignDocument;
+END;
+GO
+
+IF NOT EXISTS
+(
+    SELECT 1
+    FROM sys.indexes
+    WHERE name = N'UX_prospects_ActiveCampaignDocument'
+      AND object_id = OBJECT_ID(N'dbo.prospects')
+)
+BEGIN
+    CREATE UNIQUE INDEX UX_prospects_ActiveCampaignDocument
+        ON dbo.prospects (CampaignId, DocumentType, DocumentNumber)
+        WHERE DeletedAt IS NULL;
 END;
 GO
 

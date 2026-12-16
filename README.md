@@ -123,6 +123,7 @@ The two endpoints from the brief are available under `/api/v1`:
 
 - `POST /api/v1/campaigns/{campaignCode}/prospects`
 - `GET /api/v1/campaigns/{campaignCode}/prospects?page=1&pageSize=20`
+- `DELETE /api/v1/campaigns/{campaignCode}/prospects/{prospectId}` (soft delete; requires the promoter to be assigned to the campaign)
 
 All requests require `Authorization: Bearer <token>`. The test tokens from the brief are configured in `TestPromoterTokenResolver`.
 

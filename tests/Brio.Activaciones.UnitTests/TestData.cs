@@ -124,6 +124,9 @@ internal sealed class FakeProspectRepository : IProspectRepository
         int take,
         CancellationToken cancellationToken) =>
         Task.FromResult<IReadOnlyList<ProspectListEntry>>(Entries.Skip(skip).Take(take).ToArray());
+
+    public Task<bool> SoftDeleteAsync(Guid campaignId, Guid prospectId, DateTimeOffset deletedAt, CancellationToken cancellationToken) =>
+        Task.FromResult(false);
 }
 
 internal sealed class FakeRegistrationUnitOfWork : IRegistrationUnitOfWork

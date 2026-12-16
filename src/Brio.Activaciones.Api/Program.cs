@@ -2,6 +2,7 @@ using Brio.Activaciones.Api.Endpoints;
 using Brio.Activaciones.Application.Abstractions.Persistence;
 using Brio.Activaciones.Application.Prospects.ListProspects;
 using Brio.Activaciones.Application.Prospects.RegisterProspect;
+using Brio.Activaciones.Application.Prospects.DeleteProspect;
 using Brio.Activaciones.Infrastructure.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -27,6 +28,7 @@ builder.Services.AddCors(options =>
 builder.Services.AddDatabaseInfrastructure(builder.Configuration);
 builder.Services.AddScoped<RegisterProspectHandler>();
 builder.Services.AddScoped<ListProspectsHandler>();
+builder.Services.AddScoped<DeleteProspectHandler>();
 
 var app = builder.Build();
 

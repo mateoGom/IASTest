@@ -51,7 +51,7 @@ public sealed class BrioDbContext : DbContext
                 prospect.CampaignId,
                 prospect.DocumentType,
                 prospect.DocumentNumber
-            }).IsUnique();
+            }).IsUnique().HasFilter("[DeletedAt] IS NULL");
             entity.HasIndex(prospect => new { prospect.CampaignId, prospect.RegisteredAt });
             entity.HasOne<CampaignRecord>()
                 .WithMany()
@@ -66,6 +66,7 @@ public sealed class BrioDbContext : DbContext
             entity.Property(prospect => prospect.AuthorizedChannels).HasMaxLength(100).IsRequired();
             entity.Property(prospect => prospect.PolicyVersion).HasMaxLength(30).IsRequired();
             entity.Property(prospect => prospect.PromoterId).HasMaxLength(50).IsRequired();
+            entity.Property(prospect => prospect.DeletedAt);
         });
     }
 }

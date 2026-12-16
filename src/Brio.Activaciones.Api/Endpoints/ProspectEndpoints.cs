@@ -3,6 +3,7 @@ using Brio.Activaciones.Api.Contracts;
 using Brio.Activaciones.Application.Common;
 using Brio.Activaciones.Application.Prospects.ListProspects;
 using Brio.Activaciones.Application.Prospects.RegisterProspect;
+using Brio.Activaciones.Application.Prospects.DeleteProspect;
 using Brio.Activaciones.Domain.Common;
 
 namespace Brio.Activaciones.Api.Endpoints;
@@ -19,7 +20,43 @@ public static class ProspectEndpoints
             "/api/v1/campaigns/{campaignCode}/prospects",
             ListProspectsAsync);
 
+        endpoints.MapDelete(
+            "/api/v1/campaigns/{campaignCode}/prospects/{prospectId:guid}",
+            DeleteProspectAsync);
+
         return endpoints;
+    }
+
+    private static async Task<IResult> DeleteProspectAsync(
+        string campaignCode,
+        Guid prospectId,
+        HttpContext httpContext,
+        DeleteProspectHandler handler,
+        CancellationToken cancellationToken)
+    {
+        if (!TryGetPromoter(httpContext, out var promoterId, out var unauthorizedResult))
+        {
+            return unauthorizedResult!;
+        }
+
+        try
+        {
+            var result = await handler.HandleAsync(
+                new DeleteProspectCommand(campaignCode, promoterId, prospectId), cancellationToken);
+            return result.Deleted ? Results.NoContent() : Results.NotFound();
+        }
+        catch (CampaignAccessDeniedException exception)
+        {
+            return Results.Json(Error("CAMPAIGN_NOT_ASSIGNED", exception.Message), statusCode: StatusCodes.Status403Forbidden);
+        }
+        catch (CampaignNotFoundException exception)
+        {
+            return Results.Json(Error("CAMPAIGN_NOT_FOUND", exception.Message), statusCode: StatusCodes.Status404NotFound);
+        }
+        catch (DomainException exception)
+        {
+            return ValidationError(exception.Message);
+        }
     }
 
     private static async Task<IResult> RegisterProspectAsync(

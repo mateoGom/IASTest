@@ -15,4 +15,6 @@ public interface IProspectRepository
         int skip,
         int take,
         CancellationToken cancellationToken);
+
+    Task<bool> SoftDeleteAsync(Guid campaignId, Guid prospectId, DateTimeOffset deletedAt, CancellationToken cancellationToken);
 }
