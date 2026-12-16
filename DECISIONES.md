@@ -1,6 +1,23 @@
 # Decision Log — DS-FS-20261215-6101
 
-Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
+Start: 18:00 (inferred) · Part 1 complete: 18:30 (time-box milestone) · Finish: 20:00
+
+The exact start time was not captured during the session. The 18:00–20:00
+window is recorded as an explicit inference from the 120-minute limit and the
+20:00 finish time provided at delivery. The Part 1 timestamp reflects the
+suggested 30-minute allocation, not an automatically measured timestamp.
+
+## Time-boxed delivery status
+
+This delivery was limited to the 120-minute exercise window. The backend
+vertical slice and a simple web client were implemented and verified with the
+available automated checks.
+The following items remain incomplete and are documented rather than presented
+as completed work:
+
+- Client automated tests and formal automated accessibility review.
+- SQL Server integration tests, HTTP contract tests, and concurrency tests.
+- Performance and p95 measurements with the full 240,000-record dataset.
 
 ## Assumptions
 
@@ -159,6 +176,16 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 - **Why:** AI assistance accelerated repetitive work and helped identify issues such as configuration errors, transaction execution-strategy incompatibility, and API setup problems while keeping the implementation aligned with the requirements.
 - **Consequences and trade-offs:** AI-generated suggestions were reviewed, adapted to the project, and verified through code review, compilation, and automated tests. The final design decisions, implementation choices, and validation remain the developer's responsibility.
 - **Where it appears:** `database/schema.sql`, `database/seed.sql`, `README.md`, `DECISIONES.md`, and the source files modified during debugging.
+
+### D-15 Separate vanilla JavaScript web client
+
+- **Topic:** architecture | design | accessibility | security
+- **Context:** The exercise requires a tablet-facing screen that consumes the registration and listing API without storing personal data in browser storage.
+- **Alternatives considered:** Add a full frontend framework (more structure but more setup for the small screen); serve HTML from the API (simpler deployment but couples the client to the backend); use a separate static client with vanilla JavaScript (small footprint and easy to run locally).
+- **Decision:** Implement the web client as a separate `frontend` folder using HTML, CSS, and vanilla JavaScript. It provides the registration form, policy consent, campaign and token configuration, paginated listing, loading states, and API error feedback.
+- **Why:** It satisfies the required web slice within the time-box while keeping the client independent from the .NET backend. The client does not use local storage, session storage, IndexedDB, or custom caching for prospect data.
+- **Consequences and trade-offs:** The client has no build-time framework or automated browser test suite yet. Native form validation and keyboard-friendly controls provide the baseline interaction; a formal WCAG 2.2 AA audit remains pending.
+- **Where it appears:** `frontend/index.html`, `frontend/styles.css`, `frontend/app.js`, and the CORS policy in `Api/Program.cs`.
 
 ## Out of scope for this change
 

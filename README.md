@@ -19,6 +19,19 @@ The current implementation includes:
 - Policy consent evidence with version, timestamp, and promoter identifier.
 - Masked prospect list projections with bounded pagination.
 - Domain and application unit tests using in-memory fakes.
+- A separate vanilla JavaScript web client with a responsive registration form,
+  policy consent, paginated prospect listing, loading states, and API error
+  feedback.
+
+## Time-boxed delivery limitations
+
+This submission was completed within the 120-minute exercise window. The
+backend registration and listing vertical slice and the web client are
+included. The following work remains outside this time-boxed delivery:
+
+- Client automated tests and formal automated accessibility review.
+- SQL Server integration, HTTP contract, and concurrency tests.
+- Performance and p95 measurements using the full 240,000-record dataset.
 
 Entity Framework migrations are not implemented because the database schema is operator-managed; seed data is provided as SQL scripts.
 
@@ -43,6 +56,25 @@ dotnet test Brio.Activaciones.sln
 ```
 
 The test suite runs eight unit tests covering domain invariants, document validation, registration, duplicate submissions, promoter authorization, pagination limits, and personal-data masking. The tests do not require SQL Server.
+
+## Web client
+
+The web client is located in `frontend/` and uses HTML, CSS, and vanilla
+JavaScript. Start the API first, then serve the client from a local static
+server so the browser can call the API through the configured development CORS
+policy:
+
+```powershell
+dotnet run --project src/Brio.Activaciones.Api --launch-profile Brio.Activaciones.Api
+cd frontend
+py -m http.server 5500
+```
+
+Open `http://localhost:5500`. The default API URL is
+`http://localhost:53040` and the default exercise token is `tok-prm-014`.
+
+Detailed frontend behavior, token/campaign combinations, seed data, pagination
+scenarios, and troubleshooting are documented in [`frontend/README.md`](frontend/README.md).
 
 ## Registration use case
 
