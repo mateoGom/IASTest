@@ -21,39 +21,43 @@ internal sealed class RegistrationUnitOfWork : IRegistrationUnitOfWork
         Prospect prospect,
         CancellationToken cancellationToken)
     {
-        await using var transaction = await dbContext.Database.BeginTransactionAsync(
-            IsolationLevel.Serializable,
-            cancellationToken);
-
-        var originalGiftsClaimed = campaign.GiftsClaimed - (prospect.GiftDelivered ? 1 : 0);
-        var campaignUpdate = dbContext.Campaigns
-            .Where(storedCampaign => storedCampaign.Id == campaign.Id
-                && storedCampaign.GiftsClaimed == originalGiftsClaimed);
-
-        if (prospect.GiftDelivered)
-        {
-            campaignUpdate = campaignUpdate.Where(
-                storedCampaign => storedCampaign.GiftsClaimed < storedCampaign.GiftQuota);
-        }
-
-        var updatedRows = await campaignUpdate.ExecuteUpdateAsync(
-            setters => setters.SetProperty(
-                storedCampaign => storedCampaign.GiftsClaimed,
-                campaign.GiftsClaimed),
-            cancellationToken);
-
-        if (updatedRows != 1)
-        {
-            throw new PersistenceConcurrencyException(
-                "The campaign changed while the registration was being committed.");
-        }
-
-        dbContext.Prospects.Add(ProspectMapper.ToRecord(prospect));
-
         try
         {
-            await dbContext.SaveChangesAsync(cancellationToken);
-            await transaction.CommitAsync(cancellationToken);
+            var executionStrategy = dbContext.Database.CreateExecutionStrategy();
+
+            await executionStrategy.ExecuteAsync(async () =>
+            {
+                await using var transaction = await dbContext.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable,
+                    cancellationToken);
+
+                var originalGiftsClaimed = campaign.GiftsClaimed - (prospect.GiftDelivered ? 1 : 0);
+                var campaignUpdate = dbContext.Campaigns
+                    .Where(storedCampaign => storedCampaign.Id == campaign.Id
+                        && storedCampaign.GiftsClaimed == originalGiftsClaimed);
+
+                if (prospect.GiftDelivered)
+                {
+                    campaignUpdate = campaignUpdate.Where(
+                        storedCampaign => storedCampaign.GiftsClaimed < storedCampaign.GiftQuota);
+                }
+
+                var updatedRows = await campaignUpdate.ExecuteUpdateAsync(
+                    setters => setters.SetProperty(
+                        storedCampaign => storedCampaign.GiftsClaimed,
+                        campaign.GiftsClaimed),
+                    cancellationToken);
+
+                if (updatedRows != 1)
+                {
+                    throw new PersistenceConcurrencyException(
+                        "The campaign changed while the registration was being committed.");
+                }
+
+                dbContext.Prospects.Add(ProspectMapper.ToRecord(prospect));
+                await dbContext.SaveChangesAsync(cancellationToken);
+                await transaction.CommitAsync(cancellationToken);
+            });
         }
         catch (DbUpdateException exception)
         {
