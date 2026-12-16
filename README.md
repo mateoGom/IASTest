@@ -110,7 +110,7 @@ Configure the SQL Server connection through `ConnectionStrings:Brio`. Example de
 ```json
 {
   "ConnectionStrings": {
-    "Brio": "Server=localhost;Database=BrioActivaciones;Trusted_Connection=True;TrustServerCertificate=True"
+    "Brio": "Server=localhost;Database=example;Trusted_Connection=True;TrustServerCertificate=True"
   }
 }
 ```
