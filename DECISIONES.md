@@ -151,13 +151,32 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 - **Consequences and trade-offs:** Database mappings and transactions still require integration tests in a later change.
 - **Where it appears:** `tests/Brio.Activaciones.UnitTests/`.
 
+### D-14 AI-assisted development
+
+- **Topic:** process | architecture | data | documentation | debugging
+- **Context:** The exercise allows the use of AI assistants, and the implementation required support across SQL schema creation, technical documentation, and troubleshooting during development.
+- **Decision:** Use AI as a development assistant to help generate and refine SQL tables and constraints, draft and improve project documentation, and diagnose and resolve implementation bugs as they appeared.
+- **Why:** AI assistance accelerated repetitive work and helped identify issues such as configuration errors, transaction execution-strategy incompatibility, and API setup problems while keeping the implementation aligned with the requirements.
+- **Consequences and trade-offs:** AI-generated suggestions were reviewed, adapted to the project, and verified through code review, compilation, and automated tests. The final design decisions, implementation choices, and validation remain the developer's responsibility.
+- **Where it appears:** `database/schema.sql`, `database/seed.sql`, `README.md`, `DECISIONES.md`, and the source files modified during debugging.
+
 ## Out of scope for this change
 
 - HTTP endpoint mapping and error response contracts.
 - Entity Framework migrations and API startup database initialization.
 - Production authentication and authorization provider integration.
 - SQL Server integration tests and endpoint contract tests.
-- Automated tests and performance measurements.
+- Performance tests and p95 measurements for the API endpoints.
+
+### Tests not executed
+
+Performance tests are out of scope for this delivery. The p95 was not measured
+for registration or paginated listing with the 240,000 `UNI-27` prospects, and
+no concurrent load test with up to 40 tablets was executed. These tests require
+preparing the complete dataset, an isolated SQL Server environment, and a load
+testing tool to produce reproducible measurements. The currently executable
+automated suite covers the domain and application rules through
+`dotnet test Brio.Activaciones.sln`.
 
 ## If there were more time
 
@@ -165,3 +184,5 @@ Start: not recorded · Part 1 complete: not recorded · Finish: not recorded
 - Add SQL Server integration tests with transaction and concurrency coverage.
 - Implement a real database transaction and unique index.
 - Add API contract tests and a performance test for the registration endpoint.
+- Load the complete `UNI-27` dataset and measure GET/POST p95 against the
+  400 ms / 300 ms limits defined in the brief.
